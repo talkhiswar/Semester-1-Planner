@@ -6,7 +6,7 @@ Halaman Semester 1 Planner yang berisi:
 - **Tugas**: daftar tugas dengan centang selesai dan progres otomatis.
 - **Hitung Mundur**: jumlah hari menuju UTS, UAS, atau acara lain.
 - **Catatan**: area catatan bebas.
-- **Kutipan motivasi**: satu kutipan dipilih acak setiap kali halaman dibuka. Daftarnya ada di `QUOTES` di `script.js`.
+- **Kutipan motivasi**: kutipan motivasi dari Napoleon Hill tampil di bawah header. Teksnya bisa diganti di `QUOTES` di `script.js`.
 
 Tampilan memakai tema abu-abu teknologi modern dengan dua mode: **Abu-abu Sedang** dan **Abu-abu Tua**. Tombol di pojok kanan atas menampilkan mode yang sedang aktif. Klik untuk berganti. Jika belum dipilih, halaman mengikuti pengaturan perangkat, dan pilihan Anda diingat di browser.
 
