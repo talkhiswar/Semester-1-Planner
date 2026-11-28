@@ -1,0 +1,109 @@
+<!--
+  Semester 1 Planner
+  File: index.html
+  Deskripsi: Struktur halaman. Berisi header (judul, tombol mode, progres tugas),
+  menu tab, dan isi tiap tab. Tampilan ada di style.css, logika ada di script.js.
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Semester 1 Planner</title>
+  <meta name="description" content="Semester 1 Planner: jadwal kuliah, daftar tugas, hitung mundur, dan catatan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" id="favicon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" id="appleIcon" href="apple-touch-icon.png" />
+  <link rel="manifest" id="manifestLink" href="manifest.json" />
+  <meta name="theme-color" id="themeColor" content="#4b5563" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div>
+        <h1>Semester 1 Planner</h1>
+      </div>
+
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti mode tampilan">
+          <span id="themeLabel">Abu-abu Sedang</span>
+        </button>
+
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-label">
+            <span>Tugas selesai</span>
+            <strong id="progressText">0 / 0</strong>
+          </div>
+          <div class="bar"><span id="progressBar"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kutipan motivasi, berganti setiap kali halaman dibuka (lihat QUOTES di script.js) -->
+    <blockquote class="quote" id="quote">
+      <p id="quoteText"></p>
+      <cite id="quoteAuthor"></cite>
+    </blockquote>
+
+    <nav class="tabs" role="tablist" aria-label="Menu Semester 1 Planner">
+      <button role="tab" id="btn-jadwal" data-tab="jadwal" aria-controls="tab-jadwal" aria-selected="true">Jadwal</button>
+      <button role="tab" id="btn-tugas" data-tab="tugas" aria-controls="tab-tugas" aria-selected="false">Tugas</button>
+      <button role="tab" id="btn-hitung" data-tab="hitung" aria-controls="tab-hitung" aria-selected="false">Hitung Mundur</button>
+      <button role="tab" id="btn-catatan" data-tab="catatan" aria-controls="tab-catatan" aria-selected="false">Catatan</button>
+    </nav>
+
+    <!-- Tab Jadwal: kelas per hari dan kelas berikutnya -->
+    <section class="panel active" id="tab-jadwal" role="tabpanel" aria-labelledby="btn-jadwal">
+      <div id="nextBox"></div>
+      <div id="schedule"></div>
+    </section>
+
+    <!-- Tab Tugas: daftar tugas dengan centang dan hapus -->
+    <section class="panel" id="tab-tugas" role="tabpanel" aria-labelledby="btn-tugas">
+      <div class="card">
+        <form class="row" id="taskForm">
+          <input type="text" id="taskInput" placeholder="Tambah tugas, misal: Kumpul laporan Design Thinking" maxlength="200" required />
+          <select id="taskCourse" aria-label="Mata kuliah">
+            <option value="">Umum</option>
+          </select>
+          <button class="btn" type="submit">Tambah</button>
+        </form>
+        <ul class="tasks" id="taskList"></ul>
+        <div class="empty" id="taskEmpty">Belum ada tugas. Tambahkan tugas di atas.</div>
+      </div>
+    </section>
+
+    <!-- Tab Hitung Mundur: jumlah hari menuju acara -->
+    <section class="panel" id="tab-hitung" role="tabpanel" aria-labelledby="btn-hitung">
+      <div class="grid">
+        <div class="card">
+          <div class="label" id="cdLabel">Belum ada target</div>
+          <div class="countdown-num" id="cdNum">--</div>
+          <div class="hint" id="cdSub">hari lagi</div>
+          <form class="countdown-form" id="cdForm">
+            <input type="text" id="cdName" placeholder="Nama acara, misal: UTS" maxlength="60" />
+            <input type="date" id="cdDate" required />
+            <button class="btn" type="submit">Simpan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Catatan: teks bebas, tersimpan otomatis -->
+    <section class="panel" id="tab-catatan" role="tabpanel" aria-labelledby="btn-catatan">
+      <div class="card">
+        <textarea id="notes" placeholder="Tulis catatan, ide, atau rencana belajar di sini..."></textarea>
+        <div class="hint">Catatan disimpan otomatis di browser ini.</div>
+      </div>
+    </section>
+
+    <footer>Data tugas, catatan, dan hitung mundur disimpan di browser ini.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
