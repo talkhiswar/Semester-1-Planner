@@ -9,26 +9,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Planner Semester 1</title>
+  <title>Semester 1 Planner</title>
   <meta name="description" content="Planner semester 1: jadwal kuliah, daftar tugas, hitung mundur, dan catatan." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" id="favicon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" id="appleIcon" href="apple-touch-icon.png" />
+  <link rel="manifest" id="manifestLink" href="manifest.json" />
+  <meta name="theme-color" id="themeColor" content="#4b5563" />
 </head>
 <body>
   <div class="wrap">
 
     <header>
       <div>
-        <div class="eyebrow">Planner</div>
-        <h1>Semester 1</h1>
+        <h1>Semester 1 Planner</h1>
       </div>
 
       <div class="header-right">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti mode tampilan">
-          <span id="themeIcon" aria-hidden="true">◐</span>
-          <span id="themeLabel">Abu-abu Tua</span>
+          <span id="themeLabel">Abu-abu Sedang</span>
         </button>
 
         <div class="progress-card" aria-live="polite">
@@ -40,6 +42,12 @@
         </div>
       </div>
     </header>
+
+    <!-- Kutipan motivasi, berganti setiap kali halaman dibuka (lihat QUOTES di script.js) -->
+    <blockquote class="quote" id="quote">
+      <p id="quoteText"></p>
+      <cite id="quoteAuthor"></cite>
+    </blockquote>
 
     <nav class="tabs" role="tablist" aria-label="Menu planner">
       <button role="tab" id="btn-jadwal" data-tab="jadwal" aria-controls="tab-jadwal" aria-selected="true">Jadwal</button>
