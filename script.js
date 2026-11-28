@@ -46,13 +46,9 @@ const DEFAULT_NOTES = [
   "- Ingat bawa laptop untuk kelas Pemrograman Dasar."
 ].join("\n");
 
-// Kutipan motivasi. Satu dipilih secara acak setiap kali halaman dibuka.
+// Kutipan motivasi. Saat ini hanya satu kutipan yang tampil.
 const QUOTES = [
-  { text: "Sedikit demi sedikit, lama-lama menjadi bukit.", author: "Pepatah Indonesia" },
-  { text: "Pendidikan adalah senjata paling ampuh untuk mengubah dunia.", author: "Nelson Mandela" },
-  { text: "Jangan menunggu. Waktu tidak akan pernah tepat.", author: "Napoleon Hill" },
-  { text: "Belajar hari ini, berbuat esok hari.", author: "Anonim" },
-  { text: "Rencana yang baik hari ini lebih berharga dari rencana sempurna besok.", author: "Anonim" }
+  { text: "Jangan menunggu. Waktu tidak akan pernah tepat.", author: "Napoleon Hill" }
 ];
 
 /* ---------- Penyimpanan dan utilitas ---------- */
@@ -111,14 +107,14 @@ const SHORTCUT_PALETTE = {
   tua:    { from: "#2b2f36", to: "#0b0c0e", fg: "#f8fafc", accent: "#94a3b8" }
 };
 
-function androidShortcutSvg(p, rounded) {
+function calendarShortcutSvg(p, rounded) {
   const r = rounded ? 16 : 0;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.from}"/><stop offset="1" stop-color="${p.to}"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".35"/></filter></defs><rect width="64" height="64" rx="${r}" fill="url(#bg)"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" fill="${p.fg}" filter="url(#sh)">S1</text><rect x="20" y="45" width="24" height="3.5" rx="1.75" fill="${p.accent}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.from}"/><stop offset="1" stop-color="${p.to}"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter></defs><rect width="64" height="64" rx="${r}" fill="url(#bg)"/><g filter="url(#sh)"><rect x="13" y="15" width="38" height="36" rx="8" fill="none" stroke="${p.fg}" stroke-width="3.5"/><path d="M13 27h38" stroke="${p.fg}" stroke-width="3.5"/><path d="M24 9.5v10M40 9.5v10" stroke="${p.fg}" stroke-width="3.5" stroke-linecap="round"/></g><g fill="${p.fg}" opacity=".92"><circle cx="23" cy="36" r="2.6"/><circle cx="32" cy="36" r="2.6"/><circle cx="41" cy="36" r="2.6"/><circle cx="23" cy="44" r="2.6"/></g><circle cx="32" cy="44" r="3.4" fill="${p.accent}"/></svg>`;
 }
 
-function appleShortcutSvg(p) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.from}"/><stop offset="1" stop-color="${p.to}"/></linearGradient></defs><rect width="64" height="64" fill="url(#bg)"/><rect x="13" y="13" width="19" height="19" rx="5" fill="${p.fg}"/><path d="M18 22.5l3.2 3.2 6-6.4" fill="none" stroke="${p.to}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="13" width="17" height="19" rx="5" fill="${p.fg}" opacity=".3"/><rect x="13" y="34" width="19" height="17" rx="5" fill="${p.fg}" opacity=".3"/><rect x="34" y="34" width="17" height="17" rx="5" fill="${p.fg}" opacity=".3"/></svg>`;
-}
+function androidShortcutSvg(p, rounded) { return calendarShortcutSvg(p, rounded); }
+
+function appleShortcutSvg(p) { return calendarShortcutSvg(p, false); }
 
 // Ubah SVG menjadi PNG (data URL) dengan ukuran tertentu.
 function svgToPng(svg, size) {
