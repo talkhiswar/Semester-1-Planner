@@ -23,7 +23,7 @@ Data tugas, catatan, dan hitung mundur disimpan di browser masing-masing (localS
 
 Saat pertama dibuka, halaman sudah berisi contoh tugas, contoh target hitung mundur ("Contoh: UTS"), dan contoh catatan. Data ini hanya tampil jika browser belum punya data tersimpan. Ubah atau hapus langsung dari halaman.
 
-Untuk mengubah contoh di kode, edit `DEFAULT_TASKS`, nilai awal `countdown`, dan teks catatan di `script.js`.
+Untuk mengubah contoh di kode, edit `DEFAULT_TASKS`, `DEFAULT_COUNTDOWN`, dan `DEFAULT_NOTES` di `script.js`.
 
 ## Mengubah jadwal
 
