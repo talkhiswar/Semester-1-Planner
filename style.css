@@ -1,0 +1,218 @@
+/*
+  File: style.css
+  Deskripsi: Tampilan planner dengan dua mode warna abu-abu:
+  - Abu-abu Sedang (default, atribut data-theme="sedang")
+  - Abu-abu Tua (atribut data-theme="tua")
+  Warna, latar grid, dan gaya kartu diatur lewat variabel di bagian atas.
+  Mode dipilih lewat tombol di header (lihat script.js).
+*/
+
+/* ---------- 1. Variabel warna per mode ---------- */
+:root,
+:root[data-theme="sedang"] {
+  --bg: #6b7585;
+  --surface: #4b5563;
+  --surface-2: #5a6474;
+  --border: #7b8594;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #e2e8f0;
+  --accent-soft: #5a6474;
+  --done: #94a3b8;
+  --grid: rgba(148, 163, 184, .12);
+  --next-bg: linear-gradient(135deg, #2d3748, #374151);
+  --shadow: 0 1px 0 rgba(15, 23, 42, .04), 0 6px 18px rgba(15, 23, 42, .06);
+  --radius: 10px;
+}
+
+:root[data-theme="tua"] {
+  --bg: #18191c;
+  --surface: #222428;
+  --surface-2: #2c2f35;
+  --border: #3a3e46;
+  --text: #eceef1;
+  --muted: #9ca3af;
+  --accent: #c9ced6;
+  --accent-soft: #343840;
+  --done: #6b7280;
+  --grid: rgba(148, 163, 184, .07);
+  --next-bg: linear-gradient(135deg, #1e293b, #475569);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .3);
+  --radius: 10px;
+}
+
+/* ---------- 2. Dasar halaman ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 56px; }
+
+/* Huruf monospace untuk elemen teknis (jam, label, angka) */
+.eyebrow, .time, .badge, .progress-label strong, .countdown-num, .theme-toggle {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 3. Header ---------- */
+header {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: flex-end; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 4px 0 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; }
+
+.header-right { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  font: inherit; font-size: 14px; font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: 99px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.progress-card {
+  min-width: 240px; padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.progress-label { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.bar { height: 8px; margin-top: 8px; overflow: hidden; background: var(--surface-2); border-radius: 99px; }
+.bar > span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+
+/* ---------- 4. Menu tab ---------- */
+nav.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  width: fit-content; margin-bottom: 22px; padding: 5px;
+  background: var(--surface-2); border-radius: 12px;
+}
+nav.tabs button {
+  padding: 8px 16px;
+  font: inherit; font-size: 14px; font-weight: 500;
+  color: var(--muted);
+  background: transparent; border: 0; border-radius: 9px;
+  cursor: pointer;
+}
+nav.tabs button[aria-selected="true"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+section.panel { display: none; }
+section.panel.active { display: block; }
+
+/* ---------- 5. Kartu dan tombol umum ---------- */
+.card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+.btn {
+  padding: 10px 18px;
+  font: inherit; font-weight: 600;
+  color: var(--surface);
+  background: var(--accent); border: 0; border-radius: 10px;
+  cursor: pointer;
+}
+
+input[type="text"], input[type="date"], select, textarea {
+  padding: 10px 12px;
+  font: inherit; color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 10px;
+}
+.hint { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.empty { padding: 12px 0; font-size: 14px; color: var(--muted); }
+.label { margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+
+/* ---------- 6. Jadwal ---------- */
+.next {
+  margin-bottom: 20px; padding: 20px;
+  color: #f8fafc;
+  background: var(--next-bg);
+  border-radius: var(--radius);
+}
+.next .small { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.next .title { margin: 6px 0 2px; font-size: 20px; font-weight: 700; }
+.next .meta { font-size: 14px; opacity: .9; }
+
+.day { margin-bottom: 26px; }
+.day h2 {
+  margin: 0 0 10px;
+  font-size: 15px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted);
+}
+
+.class {
+  display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center;
+  margin-bottom: 10px; padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.class.is-current { box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
+.class h3 { margin: 0; font-size: 16px; }
+.class p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.time { font-size: 14px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.badge {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  font-size: 11px; font-weight: 600; vertical-align: middle;
+  color: var(--accent); background: var(--accent-soft); border-radius: 99px;
+}
+
+/* ---------- 7. Tugas ---------- */
+form.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+input[type="text"] { flex: 1; min-width: 200px; }
+
+ul.tasks { margin: 0; padding: 0; list-style: none; }
+ul.tasks li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+ul.tasks li:last-child { border-bottom: 0; }
+ul.tasks input[type="checkbox"] { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+ul.tasks .txt { flex: 1; word-break: break-word; }
+ul.tasks .done .txt { color: var(--done); text-decoration: line-through; }
+ul.tasks .del {
+  padding: 0 4px;
+  font-size: 18px; color: var(--muted);
+  background: none; border: 0; cursor: pointer;
+}
+ul.tasks .del:hover { color: var(--text); }
+
+/* ---------- 8. Hitung mundur dan catatan ---------- */
+.countdown-num { font-size: 40px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.countdown-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+textarea#notes { width: 100%; min-height: 260px; resize: vertical; }
+
+footer { margin-top: 40px; font-size: 13px; text-align: center; color: var(--muted); }
+
+/* ---------- 9. Layar HP (di bawah 560px) ---------- */
+@media (max-width: 560px) {
+  header { align-items: stretch; }
+  .progress-card { width: 100%; min-width: 0; }
+  .class { grid-template-columns: 1fr; gap: 4px; }
+}
