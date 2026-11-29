@@ -8,7 +8,7 @@ Halaman Semester 1 Planner yang berisi:
 - **Catatan**: area catatan bebas.
 - **Kutipan motivasi**: kutipan motivasi dari Napoleon Hill tampil di bawah header. Teksnya bisa diganti di `QUOTES` di `script.js`.
 
-Tampilan memakai tema abu-abu teknologi modern dengan dua mode: **Abu-abu Sedang** dan **Abu-abu Tua**. Tombol di pojok kanan atas menampilkan mode yang sedang aktif. Klik untuk berganti. Jika belum dipilih, halaman mengikuti pengaturan perangkat, dan pilihan Anda diingat di browser.
+Tampilan memakai tema abu-abu teknologi modern dengan dua mode: **Biru Navy** dan **Abu-abu Tua**. Tombol di pojok kanan atas menampilkan mode yang sedang aktif. Klik untuk berganti. Jika belum dipilih, halaman mengikuti pengaturan perangkat, dan pilihan Anda diingat di browser.
 
 ## Cara membuka
 
