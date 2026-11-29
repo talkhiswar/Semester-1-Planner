@@ -3,7 +3,7 @@
   Deskripsi: Logika Semester 1 Planner. Bagian-bagiannya:
   - Data: jadwal kuliah (COURSES), contoh tugas, dan contoh target.
   - Penyimpanan: helper store yang aman untuk localStorage.
-  - Mode tampilan: tombol Abu-abu Sedang / Abu-abu Tua.
+  - Mode tampilan: tombol Biru Navy / Abu-abu Tua.
   - Tab: berpindah menu dan mengingat tab terakhir.
   - Jadwal: kelas per hari, kelas yang sedang berlangsung, dan kelas berikutnya.
   - Tugas: tambah, centang selesai, hapus, dan progres.
@@ -81,7 +81,7 @@ function minutesOf(hhmm) {
 
 /* ---------- Mode tampilan ---------- */
 
-const THEMES = { sedang: "Abu-abu Sedang", tua: "Abu-abu Tua" };
+const THEMES = { sedang: "Biru Navy", tua: "Abu-abu Tua" };
 
 const themeBtn = document.getElementById("themeToggle");
 const themeLabel = document.getElementById("themeLabel");
@@ -96,14 +96,14 @@ function currentTheme() {
 
 // Ikon tab browser berbeda untuk tiap mode. Ikon di layar utama HP tetap (dibuat sekali saat disimpan).
 const ICONS = {
-  sedang: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e99a9"/><stop offset="1" stop-color="#2f3640"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="64" height="64" rx="16" fill="url(#bg)"/><g filter="url(#sh)"><rect x="13" y="15" width="38" height="36" rx="8" fill="none" stroke="#f8fafc" stroke-width="3.5"/><path d="M13 27h38" stroke="#f8fafc" stroke-width="3.5"/><path d="M24 9.5v10M40 9.5v10" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/></g><g fill="#f8fafc" opacity=".92"><circle cx="23" cy="36" r="2.6"/><circle cx="32" cy="36" r="2.6"/><circle cx="41" cy="36" r="2.6"/><circle cx="23" cy="44" r="2.6"/></g><circle cx="32" cy="44" r="3.4" fill="#e2e8f0" filter="url(#glow)"/></svg>`,
+  sedang: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6185"/><stop offset="1" stop-color="#1b2a41"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="64" height="64" rx="16" fill="url(#bg)"/><g filter="url(#sh)"><rect x="13" y="15" width="38" height="36" rx="8" fill="none" stroke="#f8fafc" stroke-width="3.5"/><path d="M13 27h38" stroke="#f8fafc" stroke-width="3.5"/><path d="M24 9.5v10M40 9.5v10" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/></g><g fill="#f8fafc" opacity=".92"><circle cx="23" cy="36" r="2.6"/><circle cx="32" cy="36" r="2.6"/><circle cx="41" cy="36" r="2.6"/><circle cx="23" cy="44" r="2.6"/></g><circle cx="32" cy="44" r="3.4" fill="#e2e8f0" filter="url(#glow)"/></svg>`,
   tua: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f36"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="64" height="64" rx="16" fill="url(#bg)"/><g filter="url(#sh)"><rect x="13" y="15" width="38" height="36" rx="8" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M13 27h38" stroke="#e2e8f0" stroke-width="3.5"/><path d="M24 9.5v10M40 9.5v10" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><g fill="#e2e8f0" opacity=".92"><circle cx="23" cy="36" r="2.6"/><circle cx="32" cy="36" r="2.6"/><circle cx="41" cy="36" r="2.6"/><circle cx="23" cy="44" r="2.6"/></g><circle cx="32" cy="44" r="3.4" fill="#94a3b8" filter="url(#glow)"/></svg>`
 };
-const THEME_COLORS = { sedang: "#4b5563", tua: "#0f1012" };
+const THEME_COLORS = { sedang: "#243552", tua: "#0f1012" };
 
 // Palet ikon shortcut per mode. Dipakai untuk membuat ikon Android dan iPhone sesuai mode aktif.
 const SHORTCUT_PALETTE = {
-  sedang: { from: "#8e99a9", to: "#2f3640", fg: "#f8fafc", accent: "#cbd5e1" },
+  sedang: { from: "#4a6185", to: "#1b2a41", fg: "#f8fafc", accent: "#cbd5e1" },
   tua:    { from: "#2b2f36", to: "#0b0c0e", fg: "#f8fafc", accent: "#94a3b8" }
 };
 
@@ -379,3 +379,85 @@ notes.addEventListener("input", () => {
   clearTimeout(noteTimer);
   noteTimer = setTimeout(() => store.set("notes", notes.value), 300);
 });
+
+/* ---------- Pembuka: teks mengetik dan latar jaringan ---------- */
+
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Mengetik teks satu huruf demi satu huruf.
+function typeText(el, text) {
+  if (!el) return;
+  if (reduceMotion) { el.textContent = text; return; }
+  let i = 0;
+  const tick = () => {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 60);
+  };
+  tick();
+}
+
+// Titik-titik yang terhubung garis. Warna mengikuti --accent sehingga ikut berganti saat mode diubah.
+function startNetwork(canvas) {
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  const hero = canvas.parentElement;
+  const dpr = window.devicePixelRatio || 1;
+  let nodes = [];
+  let width = 0, height = 0;
+
+  function resize() {
+    const r = hero.getBoundingClientRect();
+    width = r.width; height = r.height;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(40, Math.round(width / 28));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
+    }));
+  }
+
+  function draw() {
+    const color = getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#ffffff";
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+
+    if (!reduceMotion) {
+      nodes.forEach(n => {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+      });
+    }
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+        if (d < 130) {
+          ctx.globalAlpha = 1 - d / 130;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 0.8;
+    nodes.forEach(n => {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+  window.addEventListener("resize", resize);
+}
+
+typeText(document.getElementById("typed"), "Merencanakan semester dengan cerdas.");
+startNetwork(document.getElementById("net"));
