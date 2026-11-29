@@ -18,19 +18,31 @@
   <link rel="icon" id="favicon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" id="appleIcon" href="apple-touch-icon.png" />
   <link rel="manifest" id="manifestLink" href="manifest.json" />
-  <meta name="theme-color" id="themeColor" content="#4b5563" />
+  <meta name="theme-color" id="themeColor" content="#243552" />
 </head>
 <body>
   <div class="wrap">
 
-    <header>
-      <div>
-        <h1>Semester 1 Planner</h1>
+    <!-- Pembuka: judul, subjudul yang diketik, dan identitas. Latar jaringan digambar di canvas -->
+    <section class="hero" aria-label="Pembuka">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <img class="avatar" src="foto.jpg" alt="Foto Muhammad Talkhis Al-Rawi" width="300" height="393" />
+        <div class="pills">
+          <span class="pill">Semester 1 Planner</span>
+          <span class="pill live"><i></i>Aktif</span>
+        </div>
+        <h2>Jadwal Kuliah Semester 1</h2>
+        <p class="typed" id="typed"></p>
+        <p class="who">Muhammad Talkhis Al-Rawi</p>
+        <p class="campus">Teknik Informatika (S1) · STIKOM CKI Jakarta</p>
       </div>
+    </section>
 
+    <header>
       <div class="header-right">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti mode tampilan">
-          <span id="themeLabel">Abu-abu Sedang</span>
+          <span id="themeLabel">Biru Navy</span>
         </button>
 
         <div class="progress-card" aria-live="polite">
