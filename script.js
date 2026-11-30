@@ -166,19 +166,46 @@ function updateIcon(theme) {
   updateShortcutIcons(theme);
 }
 
-function applyTheme(theme) {
+// Teks badge di pembuka mengikuti mode yang aktif.
+function setLiveText(theme, animate) {
+  const el = document.getElementById("liveText");
+  if (!el) return;
+  const text = "Aktif · " + THEMES[theme];
+  if (!animate || reduceMotion) { el.textContent = text; return; }
+  el.classList.add("fade");
+  setTimeout(() => { el.textContent = text; el.classList.remove("fade"); }, 300);
+}
+
+function applyTheme(theme, animate = false) {
   document.documentElement.setAttribute("data-theme", theme);
   updateIcon(theme);
   // Tombol menampilkan nama mode yang sedang aktif. Klik untuk berganti.
   themeLabel.textContent = THEMES[theme];
+  setLiveText(theme, animate);
   themeBtn.setAttribute("aria-pressed", String(theme === "tua"));
 }
 
 themeBtn.addEventListener("click", () => {
   const next = currentTheme() === "tua" ? "sedang" : "tua";
   store.set("theme", next);
-  applyTheme(next);
+  applyTheme(next, true);
+  animateThemeChange();
 });
+
+// Gerakan saat mode diganti: warna berpindah halus, tombol memantul, badge ikut bergetar.
+function animateThemeChange() {
+  if (reduceMotion) return;
+  const root = document.documentElement;
+  root.classList.add("theme-anim");
+  setTimeout(() => root.classList.remove("theme-anim"), 700);
+  [themeBtn, ...document.querySelectorAll(".pill")].forEach(el => {
+    const cls = el === themeBtn ? "pop" : "bump";
+    el.classList.remove(cls);
+    void el.offsetWidth; // memulai ulang animasi
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), 700);
+  });
+}
 
 applyTheme(currentTheme());
 
@@ -396,12 +423,15 @@ function typeText(el, text) {
   tick();
 }
 
-// Titik-titik yang terhubung garis. Warna mengikuti --accent sehingga ikut berganti saat mode diubah.
+// Titik-titik bercahaya yang terhubung garis, bergerak pelan, dan mengikuti kursor.
+// Warna mengikuti --accent sehingga ikut berganti saat mode diubah.
 function startNetwork(canvas) {
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
   const hero = canvas.parentElement;
   const dpr = window.devicePixelRatio || 1;
+  const LINK = 140;
+  const pointer = { x: -9999, y: -9999, on: false };
   let nodes = [];
   let width = 0, height = 0;
 
@@ -411,14 +441,23 @@ function startNetwork(canvas) {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(40, Math.round(width / 28));
+    const count = Math.min(60, Math.round(width / 20));
     nodes = Array.from({ length: count }, () => ({
       x: Math.random() * width, y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
+      vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+      phase: Math.random() * Math.PI * 2
     }));
   }
 
-  function draw() {
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    pointer.x = e.clientX - r.left;
+    pointer.y = e.clientY - r.top;
+    pointer.on = true;
+  });
+  hero.addEventListener("pointerleave", () => { pointer.on = false; });
+
+  function draw(time) {
     const color = getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#ffffff";
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = color;
@@ -430,32 +469,56 @@ function startNetwork(canvas) {
         n.x += n.vx; n.y += n.vy;
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
+        // Titik dekat kursor tertarik pelan ke arah kursor.
+        if (pointer.on && Math.hypot(pointer.x - n.x, pointer.y - n.y) < 160) {
+          n.x += (pointer.x - n.x) * 0.012;
+          n.y += (pointer.y - n.y) * 0.012;
+        }
       });
     }
+
+    // Garis antar titik yang berdekatan.
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-        if (d < 130) {
-          ctx.globalAlpha = 1 - d / 130;
+        if (d < LINK) {
+          ctx.globalAlpha = (1 - d / LINK) * 0.9;
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
           ctx.lineTo(nodes[j].x, nodes[j].y);
           ctx.stroke();
         }
       }
+      // Garis dari titik ke kursor.
+      if (pointer.on) {
+        const d = Math.hypot(nodes[i].x - pointer.x, nodes[i].y - pointer.y);
+        if (d < LINK + 20) {
+          ctx.globalAlpha = (1 - d / (LINK + 20));
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
     }
-    ctx.globalAlpha = 0.8;
+
+    // Titik bercahaya yang berdenyut pelan.
+    ctx.globalAlpha = 0.9;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 8;
     nodes.forEach(n => {
+      const r = reduceMotion ? 2 : 2 + Math.sin(time / 600 + n.phase) * 0.7;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
     });
+    ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
     requestAnimationFrame(draw);
   }
 
   resize();
-  draw();
+  requestAnimationFrame(draw);
   window.addEventListener("resize", resize);
 }
 
