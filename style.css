@@ -319,7 +319,17 @@ nav.tabs button[aria-selected="true"] {
   color: var(--accent); background: transparent;
   border: 1px solid var(--accent); border-radius: 99px;
 }
-.pill.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.pill.live { animation: live-glow 2.4s ease-in-out infinite; }
+.pill.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: live-ping 1.6s ease-out infinite; }
+@keyframes live-ping {
+  0%   { box-shadow: 0 0 0 0 var(--accent); }
+  70%  { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes live-glow {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50%      { box-shadow: 0 0 14px -2px var(--accent); }
+}
 .hero h2 { margin: 16px 0 8px; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.02em; }
 .typed {
   min-height: 1.6em; margin: 0 0 16px;
@@ -338,3 +348,85 @@ nav.tabs button[aria-selected="true"] {
   body, .class.is-current { animation: none; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .pill.live, .pill.live i { animation: none; }
+}
+
+/* Teks badge berganti dengan memudar */
+.live-text { transition: opacity .3s ease; }
+.live-text.fade { opacity: 0; }
+
+/* ---------- 12. Gerakan saat mode diganti ---------- */
+.theme-anim, .theme-anim *:not(canvas) {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease !important;
+}
+.theme-toggle.pop { animation: toggle-pop .5s ease; }
+.theme-toggle.pop::before { animation: dot-burst .6s ease; }
+.pill.bump { animation: pill-bump .55s ease; }
+@keyframes toggle-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(.9); }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes dot-burst {
+  from { transform: scale(2.4); opacity: .3; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes pill-bump {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-5px); }
+  70%      { transform: translateY(1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle.pop, .theme-toggle.pop::before, .pill.bump { animation: none; }
+}
+
+/* ---------- 13. Gerakan pembuka ---------- */
+/* Tiap bagian muncul bergantian dari bawah */
+.hero-in > * { animation: rise .7s ease both; }
+.hero-in > .pills  { animation-delay: .10s; }
+.hero-in > h2      { animation-delay: .25s; }
+.hero-in > .typed  { animation-delay: .40s; }
+.hero-in > .who    { animation-delay: .55s; }
+.hero-in > .campus { animation-delay: .65s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Foto muncul membesar, lalu melayang pelan dengan bingkai bercahaya */
+.hero-in > .avatar {
+  animation: pop-in .8s ease both, float 6s ease-in-out .9s infinite, ring-glow 3s ease-in-out infinite;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.85) rotate(-3deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes ring-glow {
+  0%, 100% { box-shadow: 0 0 14px -4px var(--accent); }
+  50%      { box-shadow: 0 0 28px 0 var(--accent); }
+}
+
+/* Judul berkilau, sinar bergeser pelan melewati teks */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h2 {
+    background: linear-gradient(90deg, var(--muted) 0%, var(--text) 50%, var(--muted) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: rise .7s ease .25s both, shine 4s ease-in-out 1s infinite alternate;
+  }
+}
+@keyframes shine {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in > *, .hero-in > .avatar, .hero h2 { animation: none !important; }
+}
